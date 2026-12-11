@@ -1,30 +1,103 @@
 
-{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block title %}Login | FADA{% endblock %}
+    <title>FADA Portal - Login</title>
 
-{% block content %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
 
-<h2>Login to FADA</h2>
+<body>
 
-<form method="POST">
-    {% csrf_token %}
+    <img src="{% static 'images/bg.png' %}" alt="Background" class="bg-img">
 
-    <p>
-        <label>Username</label><br>
-        <input type="text" name="username" required>
-    </p>
+    <div class="wrap">
 
-    <br>
+        <div class="card">
 
-    <p>
-        <label>Password</label><br>
-        <input type="password" name="password" required>
-    </p>
+            <!-- FADA Logo & Title -->
+            <img src="{% static 'images/logo.png' %}" alt="FADA Logo" class="logo">
 
-    <br>
+            <h1>FADA</h1>
+            <p class="sub">Faculty, Administration & Departmental Alliance</p>
 
-    <button type="submit">Login</button>
-</form>
+            <span class="badge">Student & Staff Portal</span>
 
-{% endblock %}
+            <h2>Login</h2>
+            <p class="desc">Enter your credentials to access your dashboard</p>
+
+            <!-- Error Message Area -->
+            <div id="errorBox" class="error-msg" role="alert"></div>
+
+            <form id="loginForm" method="post" action="javascript:void(0)">
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Username"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="toggle-btn"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+                </div>
+
+                <a href="#" class="forgot">Forgot Password?</a>
+
+                <button type="submit" id="loginBtn" class="submit-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="foot">
+                FADA Official Portal • Secure Role-Based Access
+            </div>
+
+        </div>
+
+        <div class="hero">
+
+            <div class="tag">WELCOME TO THE FADA PORTAL</div>
+
+            <h2>
+                Faculty, Administration<br>
+                & Departmental Alliance
+            </h2>
+
+            <p>Connect • Communicate • Collaborate</p>
+
+            <span class="pill">UNIFIED COLLEGE COMMUNICATION PLATFORM</span>
+
+        </div>
+
+    </div>
+
+    <script src="{% static 'js/login.js' %}"></script>
+
+</body>
+</html>

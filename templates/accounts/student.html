@@ -1,20 +1,437 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% extends 'base.html' %}
-{% block title %}Student Dashboard | FADA{% endblock %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block content %}
-<div class="dashboard-card">
-    <h2>Student Dashboard</h2>
-    <p>Welcome, {{ user.username }}</p>
-    <p>Department: {{ user.department }}</p>
-    <p>Roll Number: {{ user.roll_number|default:"Not assigned" }}</p>
-    <hr>
-    <h5>Available Modules</h5>
-    <ul>
-        <li>Faculty Communication</li>
-        <li>Academic Queries</li>
-        <li>Submit Grievances</li>
-        <li>Institutional Announcements</li>
-    </ul>
-</div>
-{% endblock %}
+    <title>Student Dashboard | FADA</title>
+
+    <link rel="stylesheet" href="{% static 'css/s.css' %}">
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+</head>
+
+<body>
+
+    <!-- Background Image -->
+    <img src="{% static 'images/bg.png' %}" alt="Background" class="bg-image">
+
+    <div class="layout">
+
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar glass">
+
+            <div class="brand">
+                <img src="{% static 'images/logo.png' %}" alt="College Logo" class="logo-img">
+                <span>Student Portal</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="sec-overview">Overview</button>
+                <button class="nav-btn" data-target="sec-faculty">Faculty Communication</button>
+                <button class="nav-btn" data-target="sec-submit-grievance">Submit Grievance</button>
+                <button class="nav-btn" data-target="sec-my-grievances">My Grievances</button>
+                <button class="nav-btn" data-target="sec-announcements">Announcements</button>
+                <button class="nav-btn" data-target="sec-profile">My Profile</button>
+            </nav>
+
+            <div class="profile-box">
+                <strong id="sidebar-student-name">
+                    {{ user.get_full_name|default:user.username }}
+                </strong>
+
+                <small id="sidebar-student-roll">
+                    Roll No: {{ user.roll_number|default:"Not assigned" }}
+                </small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-area">
+
+            <!-- 1. Welcome Section -->
+            <header class="welcome-card glass">
+
+                <div>
+                    <h1>Welcome back, Student!</h1>
+
+                    <p class="sub-info">
+                        <span id="welcome-student-name">
+                            {{ user.get_full_name|default:user.username }}
+                        </span>
+                        &bull;
+
+                        Roll No:
+                        <strong id="welcome-roll">
+                            {{ user.roll_number|default:"--" }}
+                        </strong>
+                        &bull;
+
+                        Dept:
+                        <strong id="welcome-dept">
+                            {{ user.department|default:"--" }}
+                        </strong>
+                    </p>
+                </div>
+
+                <div class="date-badge" id="current-date">--</div>
+
+            </header>
+
+            <!-- SECTION 1: OVERVIEW -->
+            <section id="sec-overview" class="view-section active">
+
+                <!-- 2. Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card glass">
+                        <span class="stat-title">My Messages</span>
+                        <h2 class="stat-val" id="stat-messages">--</h2>
+                        <span class="stat-sub">Total conversations</span>
+                    </div>
+
+                    <div class="stat-card glass">
+                        <span class="stat-title">My Grievances</span>
+                        <h2 class="stat-val" id="stat-total-grievances">--</h2>
+                        <span class="stat-sub">Total submitted</span>
+                    </div>
+
+                    <div class="stat-card glass">
+                        <span class="stat-title">Pending Grievances</span>
+                        <h2 class="stat-val" id="stat-pending-grievances">--</h2>
+                        <span class="stat-sub">Awaiting resolution</span>
+                    </div>
+
+                    <div class="stat-card glass">
+                        <span class="stat-title">Announcements</span>
+                        <h2 class="stat-val" id="stat-announcements">--</h2>
+                        <span class="stat-sub">Received announcements</span>
+                    </div>
+
+                </div>
+
+                <!-- 3. Quick Actions -->
+                <div class="panel glass">
+
+                    <div class="panel-head">
+                        <h3>Quick Actions</h3>
+                    </div>
+
+                    <div class="actions-grid">
+                        <button class="action-btn" data-jump="sec-faculty">
+                            Send Message to Faculty
+                        </button>
+
+                        <button class="action-btn" data-jump="sec-submit-grievance">
+                            Submit New Grievance
+                        </button>
+
+                        <button class="action-btn" data-jump="sec-my-grievances">
+                            View My Grievances
+                        </button>
+
+                        <button class="action-btn" data-jump="sec-announcements">
+                            View Announcements
+                        </button>
+
+                        <button class="action-btn" data-jump="sec-profile">
+                            View My Profile
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 2: FACULTY COMMUNICATION -->
+            <section id="sec-faculty" class="view-section">
+
+                <div class="panel glass">
+
+                    <div class="panel-head">
+                        <h3>Faculty Communication</h3>
+                        <button class="btn-sm" id="btn-new-chat">New Message</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Faculty Name</th>
+                                    <th>Department</th>
+                                    <th>Message Subject</th>
+                                    <th>Last Message</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="faculty-chat-body">
+                                <tr>
+                                    <td colspan="6">Loading conversations...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            <!-- New Message Modal -->
+            <div class="modal-overlay" id="new-chat-modal">
+                <div class="modal-box">
+
+                    <div class="modal-header">
+                        <h3>Send Message to Faculty</h3>
+                        <button type="button" class="modal-close" id="close-chat-modal">&times;</button>
+                    </div>
+
+                    <form id="new-chat-form">
+
+                        <div class="form-group">
+                            <label for="chat-faculty">Select Faculty</label>
+                            <select id="chat-faculty" required>
+                                <option value="">Loading faculty...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chat-subject">Subject</label>
+                            <input
+                                type="text"
+                                id="chat-subject"
+                                maxlength="200"
+                                placeholder="Enter message subject"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chat-body">Message</label>
+                            <textarea
+                                id="chat-body"
+                                rows="5"
+                                placeholder="Write your message..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="btn-sm" id="cancel-chat">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="btn-sm" id="send-chat-btn">
+                                Send Message
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            </section>
+
+            <!-- SECTION 3: SUBMIT GRIEVANCE -->
+            <section id="sec-submit-grievance" class="view-section">
+
+                <div class="panel glass">
+
+                    <div class="panel-head">
+                        <h3>Submit Grievance</h3>
+                    </div>
+
+                    <form id="grievance-form" class="glass-form">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="g-subject">Subject</label>
+
+                                <input type="text" id="g-subject" name="subject" placeholder="Enter grievance subject"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="g-dept">Department</label>
+
+                                <select id="g-dept" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                    <option value="Civil">Civil</option>
+                                    <option value="Electrical">Electrical</option>
+                                    <option value="Mining">Mining</option>
+                                    <option value="Administration">Administration</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="g-priority">Priority</label>
+
+                                <select id="g-priority" name="priority" required>
+                                    <option value="LOW">Low</option>
+                                    <option value="MEDIUM" selected>Medium</option>
+                                    <option value="HIGH">High</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="g-desc">Description</label>
+
+                            <textarea id="g-desc" name="description" rows="4"
+                                placeholder="Describe your issue clearly..." required></textarea>
+                        </div>
+
+                        <div class="checkbox-row">
+
+                            <input type="checkbox" id="g-confidential" name="is_confidential">
+
+                            <label for="g-confidential">
+                                <strong>Confidential Grievance</strong>
+                                (Visible only to authorized Principal / HOD; hidden from other students)
+                            </label>
+
+                        </div>
+
+                        <div>
+                            <button type="submit" class="action-btn">
+                                Submit Grievance
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 4: MY GRIEVANCES -->
+            <section id="sec-my-grievances" class="view-section">
+
+                <div class="panel glass">
+
+                    <div class="panel-head">
+                        <h3>My Grievances</h3>
+
+                        <button class="btn-sm" data-jump="sec-submit-grievance">
+                            + New Grievance
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Subject</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="my-grievance-body">
+                                <tr>
+                                    <td colspan="4">Loading grievances...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 5: COLLEGE ANNOUNCEMENTS -->
+            <section id="sec-announcements" class="view-section">
+
+                <div class="panel glass">
+
+                    <div class="panel-head">
+                        <h3>College Announcements</h3>
+                    </div>
+
+                    <div class="announcement-list" id="student-announcement-list">
+                        <p>Loading announcements...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SECTION 6: STUDENT PROFILE -->
+            <section id="sec-profile" class="view-section">
+
+                <div class="panel glass">
+
+                    <div class="panel-head">
+                        <h3>Student Profile</h3>
+                    </div>
+
+                    <div class="profile-grid">
+
+                        <div class="profile-item">
+                            <span>Full Name</span>
+                            <strong id="prof-fullname">
+                                {{ user.get_full_name|default:"--" }}
+                            </strong>
+                        </div>
+
+                        <div class="profile-item">
+                            <span>Username</span>
+                            <strong id="prof-username">
+                                {{ user.username }}
+                            </strong>
+                        </div>
+
+                        <div class="profile-item">
+                            <span>Roll Number</span>
+                            <strong id="prof-roll">
+                                {{ user.roll_number|default:"--" }}
+                            </strong>
+                        </div>
+
+                        <div class="profile-item">
+                            <span>Department</span>
+                            <strong id="prof-dept">
+                                {{ user.department|default:"--" }}
+                            </strong>
+                        </div>
+
+                        <div class="profile-item">
+                            <span>Email</span>
+                            <strong id="prof-email">
+                                {{ user.email|default:"--" }}
+                            </strong>
+                        </div>
+
+                        <div class="profile-item">
+                            <span>Account Role</span>
+                            <strong id="prof-role">
+                                {{ user.get_role_display }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'js/s.js' %}"></script>
+
+</body>
+
+</html>

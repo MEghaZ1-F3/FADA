@@ -1,19 +1,335 @@
 
-{% extends 'base.html' %}
-{% block title %}Principal Dashboard | FADA{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block content %}
-<div class="dashboard-card">
-    <h2>Principal Dashboard</h2>
-    <p>Welcome, {{ user.username }}</p>
-    <p>Institutional Administration & Communication</p>
-    <hr>
-    <h5>Available Modules</h5>
-    <ul>
-        <li>Institutional Circulars</li>
-        <li>Faculty Communication</li>
-        <li>Grievance Monitoring</li>
-        <li>Audit Trail</li>
-    </ul>
-</div>
-{% endblock %}
+  <title>Principal Dashboard | FADA</title>
+
+  <link rel="stylesheet" href="{% static 'css/p.css' %}">
+</head>
+<body>
+
+  <!-- Background Image -->
+  <img src="{% static 'images/bg.png' %}" alt="Background" class="bg-image">
+
+  <div class="layout">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar glass">
+
+      <div class="brand">
+        <img src="{% static 'images/logo.png' %}" alt="College Logo" class="logo-img">
+        <span>Admin Panel</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-target="sec-overview">Overview</button>
+        <button class="nav-btn" data-target="sec-departments">Departments</button>
+        <button class="nav-btn" data-target="sec-grievances">Grievances</button>
+        <button class="nav-btn" data-target="sec-announcements">Announcements</button>
+        <button class="nav-btn" data-target="sec-broadcasts">Broadcasts</button>
+        <button class="nav-btn" data-target="sec-logs">Audit Logs</button>
+      </nav>
+
+      <div class="profile-box">
+        <strong id="sidebar-principal">{{ user.username }}</strong>
+        <small>Principal</small>
+      </div>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+
+      <!-- Welcome Section -->
+      <header class="welcome-card glass">
+        <div>
+          <h1>Welcome back, Principal!</h1>
+          <p class="sub-info">
+            <span id="principal-name">{{ user.username }}</span>
+            &bull; College administration overview.
+          </p>
+        </div>
+
+        <div class="date-badge" id="current-date">--</div>
+      </header>
+
+      <!-- SECTION 1: OVERVIEW -->
+      <section id="sec-overview" class="view-section active">
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+
+          <div class="stat-card glass">
+            <span class="stat-title">Total Students</span>
+            <h2 class="stat-val" id="stat-students">--</h2>
+            <span class="stat-sub">Registered students</span>
+          </div>
+
+          <div class="stat-card glass">
+            <span class="stat-title">Total Faculty</span>
+            <h2 class="stat-val" id="stat-faculty">--</h2>
+            <span class="stat-sub">Teaching staff</span>
+          </div>
+
+          <div class="stat-card glass">
+            <span class="stat-title">Total HODs</span>
+            <h2 class="stat-val" id="stat-hods">--</h2>
+            <span class="stat-sub">Department heads</span>
+          </div>
+
+          <div class="stat-card glass">
+            <span class="stat-title">Pending Grievances</span>
+            <h2 class="stat-val" id="stat-grievances">--</h2>
+            <span class="stat-sub">Awaiting action</span>
+          </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Quick Actions</h3>
+          </div>
+
+          <div class="actions-grid">
+            <button class="action-btn" data-action="create-hod">Create HOD Account</button>
+            <button class="action-btn" data-action="view-users">View All Users</button>
+            <button class="action-btn" data-jump="sec-announcements">Send Announcement</button>
+            <button class="action-btn" data-jump="sec-broadcasts">Create Broadcast</button>
+            <button class="action-btn" data-jump="sec-grievances">View Grievances</button>
+            <button class="action-btn" data-jump="sec-logs">View Audit Logs</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: DEPARTMENTS -->
+      <section id="sec-departments" class="view-section">
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Overview</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>HOD</th>
+                  <th>Faculty</th>
+                  <th>Students</th>
+                </tr>
+              </thead>
+
+              <tbody id="dept-table-body">
+                <tr>
+                  <td>Computer Science</td>
+                  <td>HOD Name</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+                <tr>
+                  <td>Mechanical</td>
+                  <td>HOD Name</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+                <tr>
+                  <td>Civil</td>
+                  <td>HOD Name</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+                <tr>
+                  <td>Electrical</td>
+                  <td>HOD Name</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 3: GRIEVANCES -->
+      <section id="sec-grievances" class="view-section">
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Recent Grievances</h3>
+            <button class="btn-sm">View All Grievances</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Grievance ID</th>
+                  <th>Student</th>
+                  <th>Subject</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="grievance-table-body">
+                <tr>
+                  <td>#001</td>
+                  <td>Student</td>
+                  <td>Example</td>
+                  <td><span class="tag high">High</span></td>
+                  <td><span class="tag pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>#002</td>
+                  <td>Student</td>
+                  <td>Example</td>
+                  <td><span class="tag medium">Medium</span></td>
+                  <td><span class="tag resolved">Resolved</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 4: ANNOUNCEMENTS -->
+      <section id="sec-announcements" class="view-section">
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Recent Announcements</h3>
+            <button class="btn-sm">Create Announcement</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Announcement Title</th>
+                  <th>Created By</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="announcement-table-body">
+                <tr>
+                  <td>Mid-Semester Examination Schedule</td>
+                  <td>Principal</td>
+                  <td>11 Dec 2026</td>
+                  <td><span class="tag resolved">Sent</span></td>
+                </tr>
+                <tr>
+                  <td>Annual Tech Fest Notice</td>
+                  <td>Admin</td>
+                  <td>15 Dec 2026</td>
+                  <td><span class="tag pending">Scheduled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 5: BROADCASTS -->
+      <section id="sec-broadcasts" class="view-section">
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Scheduled Broadcasts</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Broadcast Title</th>
+                  <th>Scheduled Date &amp; Time</th>
+                  <th>Target Audience</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="broadcast-table-body">
+                <tr>
+                  <td>Semester Fee Reminder</td>
+                  <td>14 Dec 2026, 10:00 AM</td>
+                  <td>All Students</td>
+                  <td><span class="tag pending">Scheduled</span></td>
+                  <td>
+                    <button class="link-btn">View</button> /
+                    <button class="link-btn">Edit</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Faculty Meeting Alert</td>
+                  <td>12 Dec 2026, 02:30 PM</td>
+                  <td>All HODs &amp; Faculty</td>
+                  <td><span class="tag resolved">Active</span></td>
+                  <td>
+                    <button class="link-btn">View</button> /
+                    <button class="link-btn">Edit</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 6: AUDIT LOGS -->
+      <section id="sec-logs" class="view-section">
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Recent Activities / Audit Logs</h3>
+          </div>
+
+          <ul class="log-list" id="audit-log-list">
+            <li>
+              <strong>Principal</strong> sent an announcement:
+              <em>"Mid-Semester Examination Schedule"</em>
+              <span>Today, 10:15 AM</span>
+            </li>
+
+            <li>
+              <strong>Admin</strong> created HOD account for
+              <em>Computer Science</em>
+              <span>Yesterday, 04:20 PM</span>
+            </li>
+
+            <li>
+              <strong>Principal</strong> updated grievance
+              <em>#002</em> status to Resolved
+              <span>10 Dec 2026, 01:10 PM</span>
+            </li>
+
+            <li>
+              <strong>Principal</strong> scheduled a broadcast:
+              <em>"Semester Fee Reminder"</em>
+              <span>09 Dec 2026, 11:45 AM</span>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
+
+<script src="{% static 'js/p.js' %}"></script>

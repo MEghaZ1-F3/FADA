@@ -1,15 +1,51 @@
 
 from django.db.models import Q
+from django.contrib.auth import get_user_model
+
 from rest_framework import generics
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import ValidationError, PermissionDenied
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .models import Message
 from .serializers import MessageSerializer
-
-from rest_framework.response import Response
-
 from moderation.utils import check_message
+
+User = get_user_model()
+
+
+class FacultyListAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+
+        if user.role != "STUDENT":
+            raise PermissionDenied(
+                "Only students can access this faculty list."
+            )
+
+        if not user.department:
+            return Response([])
+
+        faculty = User.objects.filter(
+            role="FACULTY",
+            department=user.department,
+            is_active=True
+        ).order_by("first_name", "username")
+
+        data = [
+            {
+                "id": member.id,
+                "username": member.username,
+                "name": member.get_full_name() or member.username,
+                "department": member.department,
+            }
+            for member in faculty
+        ]
+
+        return Response(data)
 
 
 class MessageListCreateAPIView(generics.ListCreateAPIView):
@@ -36,7 +72,9 @@ class MessageListCreateAPIView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         user = self.request.user
         recipient = serializer.validated_data.get("recipient")
-        department = serializer.validated_data.get("department", "").strip()
+        department = serializer.validated_data.get(
+            "department", ""
+        ).strip()
         parent = serializer.validated_data.get("parent")
 
         if not recipient and not department:
@@ -65,7 +103,19 @@ class MessageListCreateAPIView(generics.ListCreateAPIView):
                 "You cannot send a message to yourself."
             )
 
-        if parent and not self.get_queryset().filter(pk=parent.pk).exists():
+        # Student can message only Faculty of their own department.
+        if user.role == "STUDENT" and recipient:
+            if (
+                recipient.role != "FACULTY"
+                or recipient.department != user.department
+            ):
+                raise ValidationError(
+                    "You can message only Faculty of your own department."
+                )
+
+        if parent and not self.get_queryset().filter(
+            pk=parent.pk
+        ).exists():
             raise ValidationError(
                 "You cannot reply to this message."
             )
@@ -93,7 +143,8 @@ class MessageDetailAPIView(generics.RetrieveUpdateAPIView):
         user = self.request.user
 
         return Message.objects.filter(
-            Q(sender=user) | Q(recipient=user) |
+            Q(sender=user) |
+            Q(recipient=user) |
             Q(department=user.department, department__gt="")
         ).distinct()
 

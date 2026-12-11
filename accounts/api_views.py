@@ -15,6 +15,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 
+from django.contrib.auth import login as django_login
+
 
 class UserListCreateAPIView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated, IsPrincipalOrHOD]
@@ -118,6 +120,8 @@ class LoginAPIView(APIView):
             )
 
         token, created = Token.objects.get_or_create(user=user)
+
+        django_login(request._request, user)
 
         return Response({
             "message": "Login successful.",

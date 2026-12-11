@@ -8,8 +8,6 @@ from django.views.decorators.http import require_POST
 
 def login_view(request):
     if request.user.is_authenticated:
-        if request.user.is_superuser:
-            return redirect("/admin/")
         return redirect("accounts:dashboard")
 
     if request.method == "POST":
@@ -41,8 +39,6 @@ def login_view(request):
 def dashboard_view(request):
     user = request.user
 
-    if user.is_superuser:
-        return redirect("/admin/")
 
     role = user.role
 
