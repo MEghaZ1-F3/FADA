@@ -1,0 +1,19 @@
+
+{% extends 'base.html' %}
+{% block title %}HOD Dashboard | FADA{% endblock %}
+
+{% block content %}
+<div class="dashboard-card">
+    <h2>HOD Dashboard</h2>
+    <p>Welcome, {{ user.username }}</p>
+    <p>Department: {{ user.department }}</p>
+    <hr>
+    <h5>Available Modules</h5>
+    <ul>
+        <li>Faculty Management</li>
+        <li>Department Announcements</li>
+        <li>Student Grievances</li>
+        <li>Department Audit Records</li>
+    </ul>
+</div>
+{% endblock %}

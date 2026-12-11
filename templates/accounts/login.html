@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | FADA{% endblock %}
+
+{% block content %}
+
+<h2>Login to FADA</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        <label>Username</label><br>
+        <input type="text" name="username" required>
+    </p>
+
+    <br>
+
+    <p>
+        <label>Password</label><br>
+        <input type="password" name="password" required>
+    </p>
+
+    <br>
+
+    <button type="submit">Login</button>
+</form>
+
+{% endblock %}
