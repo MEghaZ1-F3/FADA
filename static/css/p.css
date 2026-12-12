@@ -111,6 +111,20 @@ body {
   opacity: 0.75;
 }
 
+.inline-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logout-box {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 /* Main Area */
 .main-area {
   display: flex;

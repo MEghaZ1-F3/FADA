@@ -8,4 +8,5 @@ urlpatterns = [
     path("api/communication/", include("communication.urls")),
     path("api/grievances/", include("grievances.urls")),
     path("api/broadcasts/", include("broadcasts.urls")),
+    path("api/classchat/", include("classchat.urls")),
 ]

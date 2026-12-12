@@ -4,6 +4,10 @@ from django.db import models
 
 class Grievance(models.Model):
 
+    class GrievanceType(models.TextChoices):
+        DEPARTMENT = "DEPARTMENT", "Department Grievance"
+        COLLEGE = "COLLEGE", "College Grievance"
+
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"
         IN_PROGRESS = "IN_PROGRESS", "In Progress"
@@ -32,6 +36,12 @@ class Grievance(models.Model):
     subject = models.CharField(max_length=200)
     description = models.TextField()
     department = models.CharField(max_length=100, blank=True)
+
+    grievance_type = models.CharField(
+        max_length=20,
+        choices=GrievanceType.choices,
+        default=GrievanceType.DEPARTMENT
+    )
 
     priority = models.CharField(
         max_length=10,

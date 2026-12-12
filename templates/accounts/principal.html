@@ -32,6 +32,7 @@
         <button class="nav-btn" data-target="sec-announcements">Announcements</button>
         <button class="nav-btn" data-target="sec-broadcasts">Broadcasts</button>
         <button class="nav-btn" data-target="sec-logs">Audit Logs</button>
+        <button class="nav-btn" data-target="sec-logout">Logout</button>
       </nav>
 
       <div class="profile-box">
@@ -173,28 +174,16 @@
                 <tr>
                   <th>Grievance ID</th>
                   <th>Student</th>
+                  <th>Type</th>
                   <th>Subject</th>
+                  <th>Department</th>
                   <th>Priority</th>
                   <th>Status</th>
+                  <th>Action</th>
                 </tr>
               </thead>
 
-              <tbody id="grievance-table-body">
-                <tr>
-                  <td>#001</td>
-                  <td>Student</td>
-                  <td>Example</td>
-                  <td><span class="tag high">High</span></td>
-                  <td><span class="tag pending">Pending</span></td>
-                </tr>
-                <tr>
-                  <td>#002</td>
-                  <td>Student</td>
-                  <td>Example</td>
-                  <td><span class="tag medium">Medium</span></td>
-                  <td><span class="tag resolved">Resolved</span></td>
-                </tr>
-              </tbody>
+              <tbody id="principal-grievance-body"></tbody>
             </table>
           </div>
         </div>
@@ -324,6 +313,24 @@
           </ul>
         </div>
 
+      </section>
+
+      <section id="sec-logout" class="view-section">
+        <div class="panel glass logout-box">
+          <h3>Confirm Secure Logout</h3>
+          <p>Are you sure you want to end your Principal portal session and return to the login page?</p>
+          <div class="inline-controls">
+            <form method="POST" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="action-btn" id="principal-logout-btn">
+                Confirm Logout
+              </button>
+            </form>
+            <button class="btn-sm" data-jump="sec-overview">
+              Cancel &amp; Return to Dashboard
+            </button>
+          </div>
+        </div>
       </section>
 
     </main>

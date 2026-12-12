@@ -11,11 +11,12 @@ class CustomUserAdmin(UserAdmin):
         'email',
         'role',
         'department',
+        'semester',
         'is_active',
         'is_staff',
     )
 
-    list_filter = ('role', 'department', 'is_active')
+    list_filter = ('role', 'department', 'semester', 'is_active')
 
     fieldsets = UserAdmin.fieldsets + (
         ('FADA Information', {
@@ -23,6 +24,7 @@ class CustomUserAdmin(UserAdmin):
                 'role',
                 'department',
                 'roll_number',
+                'semester',
             )
         }),
     )
@@ -33,6 +35,7 @@ class CustomUserAdmin(UserAdmin):
                 'role',
                 'department',
                 'roll_number',
+                'semester',
             )
         }),
     )

@@ -128,9 +128,13 @@ class MessageListCreateAPIView(generics.ListCreateAPIView):
         if not approved:
             raise ValidationError({"message": reason})
 
+        user_department = getattr(user, "department", "")
+        if hasattr(user_department, "name"):
+            user_department = user_department.name
+
         serializer.save(
             sender=user,
-            department=department if department else ""
+            department=department or user_department or ""
         )
 
 

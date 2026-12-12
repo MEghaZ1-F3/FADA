@@ -15,6 +15,7 @@ class UserSerializer(serializers.ModelSerializer):
             "role",
             "department",
             "roll_number",
+            "semester",
         ]
         read_only_fields = ["id"]
 
@@ -36,7 +37,16 @@ class UserCreateSerializer(serializers.ModelSerializer):
             "role",
             "department",
             "roll_number",
+            "semester",
         ]
+
+    def validate(self, attrs):
+        role = attrs.get("role", User.Role.STUDENT)
+        if role == User.Role.STUDENT and attrs.get("semester") is None:
+            raise serializers.ValidationError({
+                "semester": "Semester is required for student accounts."
+            })
+        return attrs
 
     def create(self, validated_data):
         password = validated_data.pop("password")

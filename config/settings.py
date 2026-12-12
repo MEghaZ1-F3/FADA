@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'broadcasts',
     'grievances',
     'audit',
+    'classchat',
 ]
 
 
@@ -149,6 +150,7 @@ LOGOUT_REDIRECT_URL = "/"
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
         'audit.authentication.AuditedTokenAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [

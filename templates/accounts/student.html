@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="{% static 'css/student.css' %}">
 </head>
 
-<body>
+<body data-user-id="{{ user.id }}">
 
     <!-- Background Image -->
     <img src="{% static 'images/bg.png' %}" alt="Background" class="bg-image">
@@ -30,10 +30,12 @@
             <nav class="nav-menu">
                 <button class="nav-btn active" data-target="sec-overview">Overview</button>
                 <button class="nav-btn" data-target="sec-faculty">Faculty Communication</button>
+                <button class="nav-btn" data-target="sec-class-chat">Class Group Chat</button>
                 <button class="nav-btn" data-target="sec-submit-grievance">Submit Grievance</button>
                 <button class="nav-btn" data-target="sec-my-grievances">My Grievances</button>
                 <button class="nav-btn" data-target="sec-announcements">Announcements</button>
                 <button class="nav-btn" data-target="sec-profile">My Profile</button>
+                <button class="nav-btn" data-target="sec-logout">Logout</button>
             </nav>
 
             <div class="profile-box">
@@ -236,7 +238,35 @@
 
             </section>
 
-            <!-- SECTION 3: SUBMIT GRIEVANCE -->
+            <!-- SECTION 3: CLASS GROUP CHAT -->
+            <section id="sec-class-chat" class="view-section">
+
+                <div class="panel glass">
+                    <div class="panel-head">
+                        <h2>Class Group Chat</h2>
+                        <span id="class-chat-semester">
+                            {{ user.get_semester_display|default:"Semester not assigned" }}
+                        </span>
+                    </div>
+
+                    <div id="class-chat-messages" class="chat-history">
+                        Loading messages...
+                    </div>
+
+                    <form id="class-chat-form" class="reply-box">
+                        <input
+                            type="text"
+                            id="class-chat-input"
+                            placeholder="Write a message..."
+                            required
+                        >
+                        <button type="submit" class="action-btn">Send</button>
+                    </form>
+                </div>
+
+            </section>
+
+            <!-- SECTION 4: SUBMIT GRIEVANCE -->
             <section id="sec-submit-grievance" class="view-section">
 
                 <div class="panel glass">
@@ -257,16 +287,11 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="g-dept">Department</label>
-
-                                <select id="g-dept" name="department" required>
-                                    <option value="">Select Department</option>
-                                    <option value="Computer Science">Computer Science</option>
-                                    <option value="Mechanical">Mechanical</option>
-                                    <option value="Civil">Civil</option>
-                                    <option value="Electrical">Electrical</option>
-                                    <option value="Mining">Mining</option>
-                                    <option value="Administration">Administration</option>
+                                <label for="g-type">Grievance Type</label>
+                                <select id="g-type" required>
+                                    <option value="">Select Grievance Type</option>
+                                    <option value="DEPARTMENT">Department Grievance</option>
+                                    <option value="COLLEGE">College Grievance</option>
                                 </select>
                             </div>
 
@@ -312,7 +337,7 @@
 
             </section>
 
-            <!-- SECTION 4: MY GRIEVANCES -->
+            <!-- SECTION 5: MY GRIEVANCES -->
             <section id="sec-my-grievances" class="view-section">
 
                 <div class="panel glass">
@@ -350,7 +375,7 @@
 
             </section>
 
-            <!-- SECTION 5: COLLEGE ANNOUNCEMENTS -->
+            <!-- SECTION 6: COLLEGE ANNOUNCEMENTS -->
             <section id="sec-announcements" class="view-section">
 
                 <div class="panel glass">
@@ -367,7 +392,7 @@
 
             </section>
 
-            <!-- SECTION 6: STUDENT PROFILE -->
+            <!-- SECTION 7: STUDENT PROFILE -->
             <section id="sec-profile" class="view-section">
 
                 <div class="panel glass">
@@ -424,6 +449,24 @@
 
                 </div>
 
+            </section>
+
+            <section id="sec-logout" class="view-section">
+                <div class="panel glass logout-box">
+                    <h3>Confirm Secure Logout</h3>
+                    <p>Are you sure you want to end your student portal session and return to the login page?</p>
+                    <div class="inline-controls">
+                        <form method="POST" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="action-btn" id="student-logout-btn">
+                                Confirm Logout
+                            </button>
+                        </form>
+                        <button class="btn-sm" data-jump="sec-overview">
+                            Cancel &amp; Return to Dashboard
+                        </button>
+                    </div>
+                </div>
             </section>
 
         </main>

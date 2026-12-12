@@ -1,19 +1,921 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FADA – HOD Portal</title>
+  <link rel="stylesheet" href="{% static 'css/hod.css' %}">
+</head>
+<body>
 
-{% extends 'base.html' %}
-{% block title %}HOD Dashboard | FADA{% endblock %}
+  <!-- Background Image (Apni background image ka path yahan daalein) -->
+  <img src="{% static 'images/bg.png' %}" alt="Background" class="bg-image">
 
-{% block content %}
-<div class="dashboard-card">
-    <h2>HOD Dashboard</h2>
-    <p>Welcome, {{ user.username }}</p>
-    <p>Department: {{ user.department }}</p>
-    <hr>
-    <h5>Available Modules</h5>
-    <ul>
-        <li>Faculty Management</li>
-        <li>Department Announcements</li>
-        <li>Student Grievances</li>
-        <li>Department Audit Records</li>
-    </ul>
-</div>
-{% endblock %}
+  <div class="layout">
+
+    <!-- Left Sidebar Navigation (Exact Order 01 - 14) -->
+    <aside class="sidebar glass">
+      <div class="brand">
+        <!-- Logo Image (Apne logo ka path yahan daalein) -->
+        <img src="{% static 'images/logo.png' %}" alt="FADA Logo" class="logo-img">
+        <div>
+          <strong>FADA</strong>
+          <small class="brand-sub">HOD Portal</small>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-target="sec-dashboard"><span>Dashboard</span></button>
+        <button class="nav-btn" data-target="sec-faculty"><span>Faculty Management</span></button>
+        <button class="nav-btn" data-target="sec-students"><span>Student Management</span></button>
+        <button class="nav-btn" data-target="sec-grievances"><span>Grievance Management</span></button>
+        <button class="nav-btn" data-target="sec-announcements"><span>Department Announcements</span></button>
+        <button class="nav-btn" data-target="sec-faculty-comm"><span>Faculty Communication</span></button>
+        <button class="nav-btn" data-target="sec-student-comm"><span>Student Communication</span></button>
+        <button class="nav-btn" data-target="sec-broadcasts"><span>Broadcast / Circulars</span></button>
+        <button class="nav-btn" data-target="sec-timetable"><span>Timetable Management</span></button>
+        <button class="nav-btn" data-target="sec-reports"><span>Reports &amp; Analytics</span></button>
+        <button class="nav-btn" data-target="sec-notifications">
+          <span>Notifications</span>
+          <span class="badge-pill" id="nav-notif-count">3</span>
+        </button>
+        <button class="nav-btn" data-target="sec-activity"><span>Activity &amp; History</span></button>
+        <button class="nav-btn" data-target="sec-profile"><span>My Profile</span></button>
+        <button class="nav-btn" data-target="sec-logout"><span>Logout</span></button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+
+      <!-- Welcome Header (Always Visible) -->
+      <header class="welcome-card glass">
+        <div>
+          <h1>Welcome, <span id="hdr-hod-name">{{ user.get_full_name|default:user.username }}</span> (HOD)</h1>
+          <p class="sub-info">
+            Department: <strong id="hdr-dept">{{ user.department }}</strong> &bull; Departmental Administration Overview
+          </p>
+        </div>
+        <div class="date-badge" id="current-datetime">--</div>
+      </header>
+
+      <!-- ========================================== -->
+      <!-- 01. DASHBOARD / OVERVIEW                   -->
+      <!-- ========================================== -->
+      <section id="sec-dashboard" class="view-section active">
+
+        <!-- 5 Overview Statistics Cards -->
+        <div class="stats-grid-5">
+          <div class="stat-card glass">
+            <span class="stat-title">Total Faculty</span>
+            <h2 class="stat-val" id="stat-faculty">14</h2>
+            <span class="stat-sub">Department teaching staff</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Total Students</span>
+            <h2 class="stat-val" id="stat-students">320</h2>
+            <span class="stat-sub">Enrolled in department</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Pending Grievances</span>
+            <h2 class="stat-val" id="stat-pending-grv">4</h2>
+            <span class="stat-sub">Requires action/assignment</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Resolved Grievances</span>
+            <h2 class="stat-val" id="stat-resolved-grv">28</h2>
+            <span class="stat-sub">Closed this semester</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Total Announcements</span>
+            <h2 class="stat-val" id="stat-announcements">19</h2>
+            <span class="stat-sub">Department notices</span>
+          </div>
+        </div>
+
+        <!-- Recent Activities & Recent Notifications -->
+        <div class="grid-2">
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Recent Activities</h3>
+              <button class="btn-sm" data-jump="sec-activity">Full History</button>
+            </div>
+            <ul class="item-list">
+              <li>
+                <div>
+                  <strong>Grievance #GRV-104 Assigned</strong>
+                  <p>Assigned to Asst. Prof. Pooja Patre for resolution.</p>
+                </div>
+                <span class="tag">11:15 AM</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Department Circular Published</strong>
+                  <p>"7th Sem Major Project Synopsis Submission" sent to CSE.</p>
+                </div>
+                <span class="tag">Yesterday</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Recent Notifications</h3>
+              <button class="btn-sm" data-jump="sec-notifications">View All</button>
+            </div>
+            <ul class="item-list">
+              <li>
+                <div>
+                  <strong>New Confidential Grievance (#GRV-105)</strong>
+                  <p>Submitted by 3rd Year Student &bull; Priority: High</p>
+                </div>
+                <span class="tag">New</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Principal Circular Received</strong>
+                  <p>End-Semester Exam Duty Roster verification required.</p>
+                </div>
+                <span class="tag">Unread</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 02. FACULTY MANAGEMENT                     -->
+      <!-- ========================================== -->
+      <section id="sec-faculty" class="view-section">
+        <!-- Add Faculty (Optional Permission Form) -->
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Add New Faculty (Department Permission)</h3>
+          </div>
+          <form id="add-faculty-form" class="glass-form">
+            <div class="form-row-4">
+              <div class="form-group">
+                <label>Faculty ID</label>
+                <input type="text" id="new-fac-id" placeholder="e.g. FAC-CSE-015" required>
+              </div>
+              <div class="form-group">
+                <label>Faculty Name</label>
+                <input type="text" id="new-fac-name" placeholder="Full Name" required>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="new-fac-email" placeholder="faculty@college.edu.in" required>
+              </div>
+              <div class="form-group">
+                <label>Subject / Designation</label>
+                <input type="text" id="new-fac-desig" placeholder="e.g. Asst. Prof (AI & ML)" required>
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="action-btn">+ Add Faculty</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Faculty List -->
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Faculty List</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faculty ID</th>
+                  <th>Faculty Name</th>
+                  <th>Email</th>
+                  <th>Subject / Designation</th>
+                  <th>Account Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hod-faculty-body">
+                <tr>
+                  <td>FAC-CSE-014</td>
+                  <td><strong>Prof. Pooja Patre</strong></td>
+                  <td>pooja.patre@vec.ac.in</td>
+                  <td>Assistant Professor &bull; AI &amp; ML / Web Tech</td>
+                  <td class="acc-status"><span class="tag">Active</span></td>
+                  <td class="action-cell">
+                    <button class="btn-sm view-fac-btn">View Profile</button>
+                    <button class="btn-sm toggle-status-btn">Deactivate</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>FAC-CSE-009</td>
+                  <td><strong>Prof. R. K. Verma</strong></td>
+                  <td>rk.verma@vec.ac.in</td>
+                  <td>Associate Professor &bull; DBMS &amp; OS</td>
+                  <td class="acc-status"><span class="tag">Active</span></td>
+                  <td class="action-cell">
+                    <button class="btn-sm view-fac-btn">View Profile</button>
+                    <button class="btn-sm toggle-status-btn">Deactivate</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 03. STUDENT MANAGEMENT                     -->
+      <!-- ========================================== -->
+      <section id="sec-students" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Student Management</h3>
+            <div class="inline-controls">
+              <input type="text" id="student-search-input" class="glass-input-sm" placeholder="Search Name or Roll No...">
+              <select id="student-sem-filter" class="glass-input-sm">
+                <option value="all">All Classes / Semesters</option>
+                <option value="7th Semester">B.Tech CSE - 7th Semester</option>
+                <option value="5th Semester">B.Tech CSE - 5th Semester</option>
+                <option value="3rd Semester">B.Tech CSE - 3rd Semester</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Student Name</th>
+                  <th>Email</th>
+                  <th>Course / Semester</th>
+                  <th>Account Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hod-student-body">
+                <tr data-sem="7th Semester">
+                  <td>313302223005</td>
+                  <td><strong>Amjad Khan</strong></td>
+                  <td>amjad.313302223005@vec.ac.in</td>
+                  <td>B.Tech CSE &bull; 7th Semester</td>
+                  <td><span class="tag">Active</span></td>
+                  <td><button class="btn-sm view-stu-btn">View Student Profile</button></td>
+                </tr>
+                <tr data-sem="7th Semester">
+                  <td>313302223023</td>
+                  <td><strong>Neelam Thakur</strong></td>
+                  <td>neelam.313302223023@vec.ac.in</td>
+                  <td>B.Tech CSE &bull; 7th Semester</td>
+                  <td><span class="tag">Active</span></td>
+                  <td><button class="btn-sm view-stu-btn">View Student Profile</button></td>
+                </tr>
+                <tr data-sem="5th Semester">
+                  <td>313302224018</td>
+                  <td><strong>Rohit Sharma</strong></td>
+                  <td>rohit.313302224018@vec.ac.in</td>
+                  <td>B.Tech CSE &bull; 5th Semester</td>
+                  <td><span class="tag">Active</span></td>
+                  <td><button class="btn-sm view-stu-btn">View Student Profile</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 04. GRIEVANCE MANAGEMENT                   -->
+      <!-- ========================================== -->
+      <section id="sec-grievances" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Grievance Management</h3>
+            <span class="tag">Authorized HOD Access (Includes Confidential Grievances)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Grievance ID</th>
+                  <th>Student Name</th>
+                  <th>Subject &amp; Description</th>
+                  <th>Priority</th>
+                  <th>Confidential Status</th>
+                  <th>Assigned Faculty</th>
+                  <th>Submission Date</th>
+                  <th>Current Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hod-grievance-body">
+                <tr>
+                  <td colspan="9">Loading grievances...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 05. DEPARTMENT ANNOUNCEMENTS               -->
+      <!-- ========================================== -->
+      <section id="sec-announcements" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Create Department Announcement</h3>
+          </div>
+          <form id="hod-announce-form" class="glass-form">
+            <div class="form-row-4">
+              <div class="form-group">
+                <label>Announcement Title</label>
+                <input type="text" id="hod-ann-title" placeholder="Enter title" required>
+              </div>
+              <div class="form-group">
+                <label>Target Class / Batch</label>
+                <select id="hod-ann-batch">
+                  <option value="All CSE Batches">All CSE Batches</option>
+                  <option value="CSE 7th Sem (2023-27)">CSE 7th Sem (2023-27)</option>
+                  <option value="CSE 5th Sem (2024-28)">CSE 5th Sem (2024-28)</option>
+                  <option value="CSE Faculty Only">CSE Faculty Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Priority</label>
+                <select id="hod-ann-priority">
+                  <option value="Normal">Normal</option>
+                  <option value="Important">Important</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Publish Date</label>
+                <input type="date" id="hod-ann-date" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="hod-ann-desc" rows="3" placeholder="Enter announcement details..." required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="action-btn">Publish Announcement</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Announcement List</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Target Class / Batch</th>
+                  <th>Priority</th>
+                  <th>Publish Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hod-ann-body">
+                <tr>
+                  <td><strong>Final Project Synopsis Review</strong></td>
+                  <td>All 7th sem project groups must appear with their project guide.</td>
+                  <td>CSE 7th Sem (2023-27)</td>
+                  <td><span class="tag">Important</span></td>
+                  <td>12 Dec 2026</td>
+                  <td class="action-cell">
+                    <button class="btn-sm">Edit</button>
+                    <button class="btn-sm del-row-btn">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 06. FACULTY COMMUNICATION                  -->
+      <!-- ========================================== -->
+      <section id="sec-faculty-comm" class="view-section">
+        <div class="grid-2">
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Faculty Messages</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Faculty Name</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prof. Pooja Patre</strong></td>
+                  <td>Lab-2 Software Update</td>
+                  <td>Requesting approval to install Python &amp; Node packages.</td>
+                  <td>12 Dec 2026</td>
+                  <td><button class="btn-sm open-fchat-btn" data-name="Prof. Pooja Patre" data-sub="Lab-2 Software Update">Reply</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Prof. R. K. Verma</strong></td>
+                  <td>7th Sem Sessional Marks</td>
+                  <td>Internal marks sheet compiled and ready for verification.</td>
+                  <td>11 Dec 2026</td>
+                  <td><button class="btn-sm open-fchat-btn" data-name="Prof. R. K. Verma" data-sub="7th Sem Sessional Marks">Reply</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Conversation History — <span id="fchat-name">Prof. Pooja Patre</span></h3>
+            </div>
+            <div class="chat-history" id="fchat-box">
+              <div class="msg-bubble">
+                <div class="msg-meta">Prof. Pooja Patre &bull; 12 Dec 2026, 10:20 AM</div>
+                <p>Sir, Lab-2 systems need updated Python libraries for 7th sem AI &amp; ML practicals.</p>
+              </div>
+            </div>
+            <form id="fchat-form" class="reply-box">
+              <input type="text" id="fchat-input" placeholder="Write reply to faculty..." required>
+              <button type="submit" class="action-btn">Reply</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 07. STUDENT COMMUNICATION                  -->
+      <!-- ========================================== -->
+      <section id="sec-student-comm" class="view-section">
+        <div class="grid-2">
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Student Messages</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Student &amp; Roll No</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Amjad Khan</strong><br><small>313302223005</small></td>
+                  <td>GATE Exam Leave Request</td>
+                  <td>Requesting attendance relaxation for GATE preparation.</td>
+                  <td>11 Dec 2026</td>
+                  <td><button class="btn-sm open-schat-btn" data-name="Amjad Khan (313302223005)">Reply</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Ayush Kaushik</strong><br><small>313302223011</small></td>
+                  <td>Bonafide Certificate</td>
+                  <td>Need HOD signature on internship NOC letter.</td>
+                  <td>10 Dec 2026</td>
+                  <td><button class="btn-sm open-schat-btn" data-name="Ayush Kaushik (313302223011)">Reply</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Conversation History — <span id="schat-name">Amjad Khan (313302223005)</span></h3>
+            </div>
+            <div class="chat-history" id="schat-box">
+              <div class="msg-bubble">
+                <div class="msg-meta">Amjad Khan &bull; 11 Dec 2026, 02:45 PM</div>
+                <p>Respected Sir, kindly approve my NOC application for technical internship.</p>
+              </div>
+            </div>
+            <form id="schat-form" class="reply-box">
+              <input type="text" id="schat-input" placeholder="Write reply to student..." required>
+              <button type="submit" class="action-btn">Reply</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 08. BROADCAST / CIRCULARS                  -->
+      <!-- ========================================== -->
+      <section id="sec-broadcasts" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Create Department Circular / Broadcast</h3>
+          </div>
+          <form id="hod-broadcast-form" class="glass-form">
+            <div class="form-row-4">
+              <div class="form-group">
+                <label>Circular Title</label>
+                <input type="text" id="bc-title" placeholder="Enter circular title" required>
+              </div>
+              <div class="form-group">
+                <label>Target Audience</label>
+                <select id="bc-audience">
+                  <option value="All CSE Students & Faculty">All CSE Students &amp; Faculty</option>
+                  <option value="All CSE Students">All CSE Students</option>
+                  <option value="CSE Faculty Members">CSE Faculty Members</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Priority</label>
+                <select id="bc-priority">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Schedule Date &amp; Time</label>
+                <input type="datetime-local" id="bc-datetime">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Circular Description</label>
+              <textarea id="bc-desc" rows="3" placeholder="Write official circular text..." required></textarea>
+            </div>
+            <div class="inline-controls">
+              <button type="submit" data-mode="Published Now" class="action-btn bc-submit-btn">Publish Now</button>
+              <button type="submit" data-mode="Scheduled" class="btn-sm bc-submit-btn">Schedule Broadcast</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Previous Department Circulars</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Circular Title</th>
+                  <th>Target Audience</th>
+                  <th>Priority</th>
+                  <th>Date &amp; Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="hod-broadcast-body">
+                <tr>
+                  <td><strong>End-Semester Practical Exam Guidelines</strong></td>
+                  <td>All CSE Students &amp; Faculty</td>
+                  <td><span class="tag">High</span></td>
+                  <td>10 Dec 2026, 09:00 AM</td>
+                  <td><span class="tag">Published Now</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 09. TIMETABLE MANAGEMENT                   -->
+      <!-- ========================================== -->
+      <section id="sec-timetable" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Assign / Update Department Timetable</h3>
+          </div>
+          <form id="hod-timetable-form" class="glass-form">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Class / Semester</label>
+                <select id="tt-class">
+                  <option value="CSE 7th Semester">CSE 7th Semester</option>
+                  <option value="CSE 5th Semester">CSE 5th Semester</option>
+                  <option value="CSE 3rd Semester">CSE 3rd Semester</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="tt-subject" placeholder="e.g. Data Science" required>
+              </div>
+              <div class="form-group">
+                <label>Faculty</label>
+                <input type="text" id="tt-faculty" placeholder="e.g. Prof. Pooja Patre" required>
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Day</label>
+                <select id="tt-day">
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Time</label>
+                <input type="text" id="tt-time" placeholder="e.g. 10:00 AM - 11:00 AM" required>
+              </div>
+              <div class="form-group">
+                <label>Room Number</label>
+                <input type="text" id="tt-room" placeholder="e.g. Room 302 / Lab-1" required>
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="action-btn">+ Add to Timetable</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Timetable View</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Class / Semester</th>
+                  <th>Subject</th>
+                  <th>Faculty</th>
+                  <th>Day</th>
+                  <th>Time</th>
+                  <th>Room Number</th>
+                </tr>
+              </thead>
+              <tbody id="hod-timetable-body">
+                <tr>
+                  <td>CSE 7th Semester</td>
+                  <td>AI &amp; Machine Learning</td>
+                  <td>Prof. Pooja Patre</td>
+                  <td>Monday</td>
+                  <td>10:00 AM - 11:00 AM</td>
+                  <td>Room 301</td>
+                </tr>
+                <tr>
+                  <td>CSE 5th Semester</td>
+                  <td>Database Management System</td>
+                  <td>Prof. R. K. Verma</td>
+                  <td>Tuesday</td>
+                  <td>11:00 AM - 12:00 PM</td>
+                  <td>Room 304</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 10. REPORTS & ANALYTICS                    -->
+      <!-- ========================================== -->
+      <section id="sec-reports" class="view-section">
+        <div class="stats-grid-4">
+          <div class="stat-card glass">
+            <span class="stat-title">Total Students</span>
+            <h2 class="stat-val">320</h2>
+            <span class="stat-sub">100% Active Enrollment</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Total Faculty</span>
+            <h2 class="stat-val">14</h2>
+            <span class="stat-sub">CSE Department</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Grievance Resolution Rate</span>
+            <h2 class="stat-val">87.5%</h2>
+            <span class="stat-sub">28 Resolved vs 4 Pending</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-title">Department Announcements</span>
+            <h2 class="stat-val">19</h2>
+            <span class="stat-sub">Published this term</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Pending vs Resolved Grievances Visual Bar -->
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Grievance Statistics (Pending vs Resolved)</h3>
+            </div>
+            <div class="analytics-bars">
+              <div class="bar-item">
+                <div class="bar-label"><span>Resolved Grievances (28)</span><span>87.5%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 87.5%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label"><span>Pending / In Progress Grievances (4)</span><span>12.5%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 12.5%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faculty Activity Summary -->
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Faculty Activity Summary</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Faculty Name</th>
+                  <th>Classes Taken</th>
+                  <th>Queries Answered</th>
+                  <th>Grievances Closed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prof. Pooja Patre</td>
+                  <td>42</td>
+                  <td>18</td>
+                  <td>9</td>
+                </tr>
+                <tr>
+                  <td>Prof. R. K. Verma</td>
+                  <td>38</td>
+                  <td>15</td>
+                  <td>11</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 11. NOTIFICATIONS                          -->
+      <!-- ========================================== -->
+      <section id="sec-notifications" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Notifications</h3>
+            <button class="btn-sm" id="hod-mark-all-read">Mark All as Read</button>
+          </div>
+          <ul class="item-list" id="hod-notif-list">
+            <li class="notif-item unread">
+              <div>
+                <strong>New Grievance (#GRV-105)</strong>
+                <p>Amjad Khan submitted a high-priority confidential grievance.</p>
+              </div>
+              <button class="btn-sm mark-single-read">Mark as Read</button>
+            </li>
+            <li class="notif-item unread">
+              <div>
+                <strong>Faculty Message</strong>
+                <p>Prof. Pooja Patre requested Lab-2 software update approval.</p>
+              </div>
+              <button class="btn-sm mark-single-read">Mark as Read</button>
+            </li>
+            <li class="notif-item unread">
+              <div>
+                <strong>Principal Circular</strong>
+                <p>Office of the Principal issued End-Semester Exam Guidelines.</p>
+              </div>
+              <button class="btn-sm mark-single-read">Mark as Read</button>
+            </li>
+            <li class="notif-item">
+              <div>
+                <strong>New Student Message</strong>
+                <p>Ayush Kaushik sent a query regarding internship NOC.</p>
+              </div>
+              <span class="tag">Read</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 12. ACTIVITY & HISTORY                     -->
+      <!-- ========================================== -->
+      <section id="sec-activity" class="view-section">
+        <div class="panel glass">
+          <div class="panel-head">
+            <h3>Department Activity &amp; History</h3>
+          </div>
+          <ul class="item-list" id="hod-activity-log">
+            <li>
+              <div>
+                <strong>Grievance Updates</strong> — Assigned #GRV-104 to Prof. Pooja Patre.
+              </div>
+              <span class="tag">12 Dec 2026, 11:15 AM</span>
+            </li>
+            <li>
+              <div>
+                <strong>Announcement History</strong> — Published "Final Project Synopsis Review" for CSE 7th Sem.
+              </div>
+              <span class="tag">12 Dec 2026, 09:40 AM</span>
+            </li>
+            <li>
+              <div>
+                <strong>Broadcast History</strong> — Broadcasted "End-Semester Practical Exam Guidelines".
+              </div>
+              <span class="tag">10 Dec 2026, 09:00 AM</span>
+            </li>
+            <li>
+              <div>
+                <strong>Faculty Activities</strong> — Prof. R. K. Verma updated 7th Sem Sessional Marks.
+              </div>
+              <span class="tag">09 Dec 2026, 04:10 PM</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 13. MY PROFILE                             -->
+      <!-- ========================================== -->
+      <section id="sec-profile" class="view-section">
+        <div class="grid-2">
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>HOD Profile Details</h3>
+            </div>
+            <form id="hod-profile-form" class="glass-form">
+              <div class="form-group">
+                <label>HOD Name</label>
+                <input type="text" id="hod-prof-name" value="{{ user.get_full_name|default:user.username }}" required>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Employee ID</label>
+                  <input type="text" value="EMP-HOD-CSE-01" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Department</label>
+                  <input type="text" value="{{ user.department }}" readonly>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="hod-prof-email" value="hod.cse@vec.ac.in" required>
+                </div>
+                <div class="form-group">
+                  <label>Contact Number</label>
+                  <input type="text" id="hod-prof-phone" value="+91 9826012345" required>
+                </div>
+              </div>
+              <button type="submit" class="action-btn">Update Profile</button>
+            </form>
+          </div>
+
+          <div class="panel glass">
+            <div class="panel-head">
+              <h3>Change Password</h3>
+            </div>
+            <form id="hod-pass-form" class="glass-form">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" placeholder="Enter current password" required>
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" placeholder="Enter new password" required>
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" placeholder="Confirm new password" required>
+              </div>
+              <button type="submit" class="action-btn">Change Password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 14. LOGOUT                                 -->
+      <!-- ========================================== -->
+      <section id="sec-logout" class="view-section">
+        <div class="panel glass logout-box">
+          <h3>Secure HOD Portal Logout</h3>
+          <p>Do you want to terminate your active HOD session and return to the login page?</p>
+          <div class="inline-controls">
+            <form method="POST" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="action-btn" id="hod-logout-btn">Logout</button>
+            </form>
+            <button class="btn-sm" data-jump="sec-dashboard">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="{% static 'js/hod.js' %}"></script>
+</body>
+</html>
